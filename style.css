@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium User Manager</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background - LARGE Floating Gradient Orbs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 70%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.4) 0%, transparent 70%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 70%),
+                radial-gradient(circle at 60% 60%, rgba(255, 219, 120, 0.3) 0%, transparent 70%),
+                radial-gradient(circle at 10% 10%, rgba(198, 119, 255, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 90% 90%, rgba(119, 255, 198, 0.3) 0%, transparent 60%);
+            z-index: -1;
+            animation: floatOrbs 12s ease-in-out infinite;
+        }
+
+        @keyframes floatOrbs {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+            }
+            33% { 
+                transform: translateY(-30px) rotate(3deg) scale(1.05); 
+            }
+            66% { 
+                transform: translateY(20px) rotate(-3deg) scale(0.95); 
+            }
+        }
+
+        /* Larger Floating Particles */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.15) 6px, transparent 0),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.15) 6px, transparent 0),
+                radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.12) 5px, transparent 0),
+                radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.12) 5px, transparent 0),
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 4px, transparent 0),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 4px, transparent 0);
+            background-size: 400px 400px, 500px 500px, 600px 600px, 700px 700px, 800px 800px, 900px 900px;
+            background-position: 0 0, 200px 200px, 400px 400px, 600px 600px, 800px 800px, 1000px 1000px;
+            animation: floatParticles 25s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes floatParticles {
+            0% { 
+                background-position: 0 0, 200px 200px, 400px 400px, 600px 600px, 800px 800px, 1000px 1000px; 
+            }
+            100% { 
+                background-position: 400px 400px, 600px 600px, 800px 800px, 1000px 1000px, 1200px 1200px, 1400px 1400px; 
+            }
+        }
+
+        /* Additional Mega Orb Layer */
+        .orb-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-overlay::before {
+            content: '';
+            position: absolute;
+            top: -25%;
+            left: -25%;
+            width: 150%;
+            height: 150%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(102, 126, 234, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(118, 75, 162, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(240, 147, 251, 0.15) 0%, transparent 70%);
+            animation: megaOrbFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes megaOrbFloat {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            25% { 
+                transform: translate(5%, 3%) scale(1.05) rotate(1deg);
+            }
+            50% { 
+                transform: translate(-3%, 5%) scale(1.02) rotate(-1deg);
+            }
+            75% { 
+                transform: translate(4%, -2%) scale(1.08) rotate(2deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Enhanced Typography */
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 40px;
+            text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 50%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+            border-radius: 2px;
+        }
+
+        /* User Manager Section - Centered and Enhanced */
+        .user-manager-section {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 6s ease-in-out infinite;
+            margin-bottom: 50px;
+        }
+
+        .user-manager-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: left 1s ease;
+        }
+
+        .user-manager-section:hover::before {
+            left: 100%;
+        }
+
+        .user-manager-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 200% 100%;
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        .user-manager-section:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .user-manager-section h2 {
+            color: white;
+            margin-bottom: 50px;
+            font-size: 3rem;
+            border-bottom: 4px solid;
+            border-image: linear-gradient(90deg, #667eea, #764ba2, #f093fb) 1;
+            padding-bottom: 25px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Enhanced User Form Styles */
+        #userForm {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            text-align: left;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: white;
+            text-align: left;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 25px 30px;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            font-size: 1.4rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: rgba(255, 255, 255, 0.15);
+            font-family: inherit;
+            color: white;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.2rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 0 0 6px rgba(255, 255, 255, 0.15),
+                0 12px 35px rgba(0, 0, 0, 0.3);
+            transform: translateY(-6px);
+            color: white;
+        }
+
+        /* Enhanced Submit Button for User Form */
+        button[type="submit"] {
+            padding: 25px 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 15px 35px rgba(102, 126, 234, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            height: fit-content;
+            min-width: 200px;
+            margin-top: 20px;
+            align-self: center;
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0.6),
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: left 0.8s ease;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 
+                0 25px 50px rgba(102, 126, 234, 0.7),
+                0 12px 30px rgba(102, 126, 234, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        /* Enhanced Users Table */
+        .users-table-section {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: cardFloat 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .users-table-section:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .users-table-section h2 {
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.8rem;
+            border-bottom: 4px solid;
+            border-image: linear-gradient(90deg, #667eea, #764ba2, #f093fb) 1;
+            padding-bottom: 20px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Table Enhancements with Glass Morphism */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            margin: 0 auto;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+        }
+
+        #userTable {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 auto;
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+
+        #userTable th {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #userTable th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        }
+
+        #userTable td {
+            padding: 30px 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            text-align: center;
+            font-size: 1.4rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        #userTable tr {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        #userTable tr:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        #userTable tr:hover td {
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Enhanced Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-lg {
+            padding: 18px 35px;
+            font-size: 1.3rem;
+            border-radius: 16px;
+            min-width: 120px;
+            font-weight: 800;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-lg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0.6),
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .btn-lg:hover::before {
+            left: 100%;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            border: 2px solid rgba(33, 150, 243, 0.5);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #1976D2, #1565C0);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(33, 150, 243, 0.6);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #d32f2f, #c62828);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(244, 67, 54, 0.6);
+        }
+
+        /* Floating Animation for All Cards */
+        @keyframes cardFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotateX(0deg); 
+            }
+            50% { 
+                transform: translateY(-15px) rotateX(2deg); 
+            }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Enhanced Success Message */
+        .success-message {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), rgba(69, 160, 73, 0.9));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto 30px auto;
+            box-shadow: 
+                0 20px 40px rgba(76, 175, 80, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            font-weight: 800;
+            font-size: 1.4rem;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: premiumSlideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes premiumSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-40px) scale(0.9) rotateX(-10deg); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1) rotateX(0deg); 
+            }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 1920px) {
+            .container {
+                max-width: 1800px;
+            }
+            
+            .user-manager-section {
+                max-width: 1200px;
+            }
+            
+            .users-table-section {
+                max-width: 1600px;
+            }
+            
+            h1 {
+                font-size: 5rem;
+            }
+            
+            .user-manager-section h2 {
+                font-size: 3.5rem;
+            }
+            
+            .users-table-section h2 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1100px;
+            }
+            
+            .user-manager-section {
+                max-width: 800px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 30px 15px;
+                align-items: flex-start;
+            }
+            
+            #userForm {
+                padding: 30px 20px;
+                gap: 25px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .user-manager-section, .users-table-section {
+                padding: 40px 30px;
+            }
+            
+            .user-manager-section h2 {
+                font-size: 2.5rem;
+            }
+            
+            .users-table-section h2 {
+                font-size: 2.2rem;
+            }
+            
+            #userTable th,
+            #userTable td {
+                padding: 20px 15px;
+                font-size: 1.2rem;
+            }
+            
+            .form-control {
+                padding: 20px 25px;
+                font-size: 1.2rem;
+            }
+            
+            button[type="submit"] {
+                padding: 20px 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .user-manager-section, .users-table-section {
+                max-width: 100%;
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-control {
+                padding: 18px 20px;
+            }
+            
+            .user-manager-section h2 {
+                font-size: 2rem;
+            }
+            
+            .users-table-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            #userTable th,
+            #userTable td {
+                padding: 15px 10px;
+                font-size: 1rem;
+            }
+            
+            .btn-lg {
+                padding: 15px 25px;
+                font-size: 1.1rem;
+                min-width: 100px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+    </style>
+</head>
+<body>
+    <div class="orb-overlay"></div>
+    
+    <div class="container">
+        <h1>User Manager</h1>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- CREATE FORM -->
+        <div class="user-manager-section">
+            <h2>Add/Edit User</h2>
+            <form id="userForm">
+                <!-- A hidden input to know if we are editing an existing user -->
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter email address" required>
+                </div>
+                <button type="submit">Save User</button>
+            </form>
+        </div>
+
+        <!-- READ TABLE -->
+        <div class="users-table-section">
+            <h2>User List</h2>
+            <div class="table-container">
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- User rows will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userForm = document.getElementById('userForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const userIdInput = document.getElementById('userId');
+            const userTableBody = document.querySelector('#userTable tbody');
+            const successMessage = document.getElementById('successMessage');
+            
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            let editingUserId = null;
+            
+            // Render users table
+            function renderUsers() {
+                userTableBody.innerHTML = '';
+                
+                users.forEach((user, index) => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-lg btn-edit" onclick="editUser(${user.id})">Edit</button>
+                                <button class="btn-lg btn-delete" onclick="deleteUser(${user.id})">Delete</button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    userTableBody.appendChild(row);
+                });
+            }
+            
+            // Add or update user
+            userForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                
+                if (name && email) {
+                    if (editingUserId !== null) {
+                        // Update existing user
+                        users = users.map(user => 
+                            user.id === editingUserId ? { ...user, name, email } : user
+                        );
+                        editingUserId = null;
+                        userIdInput.value = '';
+                    } else {
+                        // Add new user
+                        const newUser = {
+                            id: Date.now(),
+                            name,
+                            email
+                        };
+                        users.push(newUser);
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('users', JSON.stringify(users));
+                    
+                    // Reset form and re-render table
+                    userForm.reset();
+                    renderUsers();
+                    
+                    // Show success message
+                    showSuccessMessage();
+                }
+            });
+            
+            // Edit user
+            window.editUser = function(id) {
+                const user = users.find(user => user.id === id);
+                if (user) {
+                    nameInput.value = user.name;
+                    emailInput.value = user.email;
+                    userIdInput.value = user.id;
+                    editingUserId = user.id;
+                    
+                    // Scroll to form
+                    document.querySelector('.user-manager-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }
+            };
+            
+            // Delete user
+            window.deleteUser = function(id) {
+                if (confirm('Are you sure you want to delete this user?')) {
+                    users = users.filter(user => user.id !== id);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    renderUsers();
+                }
+            };
+            
+            // Show success message
+            function showSuccessMessage() {
+                successMessage.textContent = editingUserId !== null ? 'User updated successfully!' : 'User added successfully!';
+                successMessage.classList.add('show');
+                
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Initial render
+            renderUsers();
+        });
+    </script>
+</body>
+</html>
+
